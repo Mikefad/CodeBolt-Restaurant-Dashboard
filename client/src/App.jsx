@@ -20,10 +20,12 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const apiBase = import.meta.env.VITE_API_URL || '';
+
   useEffect(() => {
     const fetchMetrics = async () => {
       try {
-        const res = await fetch('/api/metrics');
+        const res = await fetch(`${apiBase}/api/metrics`);
         if (!res.ok) throw new Error('Unable to load restaurant data.');
         const data = await res.json();
         setMetrics(data);
@@ -35,7 +37,7 @@ function App() {
     };
 
     fetchMetrics();
-  }, []);
+  }, [apiBase]);
 
   const recentWindow = metrics?.daily ? metrics.daily.slice(0, 7) : [];
   const latestDate = metrics?.daily?.[0]?.date;
